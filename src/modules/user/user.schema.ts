@@ -10,7 +10,10 @@ export const users = pgTable("users", {
   active: boolean("active").notNull().default(true),
   imageUrl: text("image_url"),
   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
-  updatedAt: timestamp("updated_at", { mode: "date" }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { mode: "date" })
+  .defaultNow()
+  .$onUpdate(() => new Date())
+  .notNull(),
 });
 
 
