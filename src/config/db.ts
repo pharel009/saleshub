@@ -1,9 +1,8 @@
-import { db } from "./drizzle";
-import { sql } from "drizzle-orm";
+import { pool } from "../db";
 
 export const connectDB = async () => {
   try {
-    await db.execute(sql`SELECT 1`);
+    await pool.query("SELECT 1");
     console.log("✅ Database connected");
   } catch (error) {
     console.error("❌ DB connection failed:", error);

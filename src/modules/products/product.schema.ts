@@ -1,7 +1,7 @@
 import { pgTable, uuid, text, numeric, timestamp } from "drizzle-orm/pg-core";
-import { users } from "../user/user.schema";
+import { usersTable } from "../users/user.schema";
 
-export const products = pgTable("products", {
+export const productsTable = pgTable("products", {
   id: uuid("id").defaultRandom().primaryKey(),
   image: text("image").notNull(),
   name: text("name").notNull(),
@@ -13,12 +13,6 @@ export const products = pgTable("products", {
   location: text("location"),
   cloudinaryId: text("cloudinary_id"),
 
-  userId: text("user_id")
-    .notNull()
-    .references(() => users.id, {
-      onDelete: "cascade",
-    }),
-
   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { mode: "date" })
     .defaultNow()
@@ -27,5 +21,5 @@ export const products = pgTable("products", {
 });
 
 // Types
-export type Product = typeof products.$inferSelect;
-export type NewProduct = typeof products.$inferInsert;
+export type Product = typeof productsTable.$inferSelect;
+export type NewProduct = typeof productsTable.$inferInsert;
