@@ -1,6 +1,7 @@
 import { pgTable, uuid, text, timestamp } from "drizzle-orm/pg-core";
 import { usersTable } from "../users/user.schema";
 import { productsTable } from "../products/product.schema";
+import { PgUUIDBuilder } from "drizzle-orm/pg-core";
 
 export const commentsTable = pgTable("comments", {
   id: uuid("id").defaultRandom().primaryKey(),
@@ -12,7 +13,7 @@ export const commentsTable = pgTable("comments", {
       onDelete: "cascade",
     }),
 
-  productId: text("product_id")
+  productId: uuid("product_id")
     .notNull()
     .references(() => productsTable.id, {
       onDelete: "cascade",

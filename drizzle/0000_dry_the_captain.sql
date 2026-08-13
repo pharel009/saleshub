@@ -3,18 +3,18 @@ CREATE TABLE "comments" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"content" text NOT NULL,
 	"user_id" text NOT NULL,
-	"product_id" text NOT NULL,
+	"product_id" uuid NOT NULL,
 	"created_at" timestamp DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE "products" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
-	"image" text NOT NULL,
+	"image" text[] NOT NULL,
 	"name" text NOT NULL,
 	"description" text,
 	"price" numeric(10, 2) NOT NULL,
 	"location" text,
-	"cloudinary_id" text,
+	"cloudinary_id" text[],
 	"created_at" timestamp DEFAULT now() NOT NULL,
 	"updated_at" timestamp DEFAULT now() NOT NULL
 );

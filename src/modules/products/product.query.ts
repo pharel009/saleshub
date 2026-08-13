@@ -1,6 +1,7 @@
-import { eq } from "drizzle-orm";
+import { desc, eq, ilike, or } from "drizzle-orm";
 import { db } from "../../db";
 import { type NewProduct, productsTable } from "./product.schema";
+import { QueryOptions } from "../../utils/query.helper";
 
 class ProductQueries {
   // Create product
@@ -10,9 +11,25 @@ class ProductQueries {
     return product;
   }
 
-  // Find all products
-  async findAll(limit: number, offset: number) {
-    return await db.select().from(productsTable).limit(limit).offset(offset);
+  // Find all products with optional search
+  async findAll({limit, offset, search}: QueryOptions) {
+    const query = db.select().from(productsTable).orderBy(desc(productsTable.createdAt)).limit(limit).offset(offset);
+
+    // Search
+    if (search) {
+      return await db.select().from(productsTable).where(
+        or(
+          ilike(productsTable.name, `%${search}%`),
+          ilike(productsTable.location, `%${search}%`),
+          ilike(productsTable.description, `%${search}%`),
+        )
+      )
+      .orderBy(desc(productsTable.createdAt))
+      .limit(limit)
+      .offset(offset);
+    }
+
+    return await query;
   }
 
   // Find product by ID
@@ -27,11 +44,6 @@ class ProductQueries {
 
   // Update product by ID
   async update(id: string, data: Partial<NewProduct>) {
-    const existingProduct = await this.findById(id);
-    if (!existingProduct) {
-      throw new Error(`Product with id ${id} not found`);
-    }
-
     const [updatedProduct] = await db
       .update(productsTable)
       .set(data)
@@ -43,11 +55,6 @@ class ProductQueries {
 
   // Delete product by ID
   async delete(id: string) {
-    const existingProduct = await this.findById(id);
-    if (!existingProduct) {
-      throw new Error(`Product with id ${id} not found`);
-    }
-
     const [deletedProduct] = await db
       .delete(productsTable)
       .where(eq(productsTable.id, id))

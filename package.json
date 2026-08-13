@@ -19,16 +19,20 @@
   "dependencies": {
     "@clerk/express": "^2.1.30",
     "@neondatabase/serverless": "^1.1.0",
+    "cloudinary": "^2.10.0",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "drizzle-orm": "^0.45.2",
     "express": "^5.2.1",
+    "multer": "^2.2.0",
     "pg": "^8.22.0",
-    "postgres": "^3.4.9"
+    "postgres": "^3.4.9",
+    "sharp": "^0.35.3"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
+    "@types/multer": "^2.2.0",
     "@types/node": "^26.0.0",
     "@types/pg": "^8.20.0",
     "drizzle-kit": "^0.31.10",

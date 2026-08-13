@@ -1,5 +1,5 @@
 {
-  "id": "b4c3a518-d096-466c-a1c7-cc0bde96ea5f",
+  "id": "a03eca9b-7ae8-4e5e-b530-b90f2c33de17",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -29,7 +29,7 @@
         },
         "product_id": {
           "name": "product_id",
-          "type": "text",
+          "type": "uuid",
           "primaryKey": false,
           "notNull": true
         },
@@ -89,7 +89,7 @@
         },
         "image": {
           "name": "image",
-          "type": "text",
+          "type": "text[]",
           "primaryKey": false,
           "notNull": true
         },
@@ -119,7 +119,7 @@
         },
         "cloudinary_id": {
           "name": "cloudinary_id",
-          "type": "text",
+          "type": "text[]",
           "primaryKey": false,
           "notNull": false
         },

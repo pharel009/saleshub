@@ -1,9 +1,8 @@
 import { pgTable, uuid, text, numeric, timestamp } from "drizzle-orm/pg-core";
-import { usersTable } from "../users/user.schema";
 
 export const productsTable = pgTable("products", {
   id: uuid("id").defaultRandom().primaryKey(),
-  image: text("image").notNull(),
+  image: text("image").array().notNull(),
   name: text("name").notNull(),
   description: text("description"),
   price: numeric("price", {
@@ -11,7 +10,7 @@ export const productsTable = pgTable("products", {
     scale: 2,
   }).notNull(),
   location: text("location"),
-  cloudinaryId: text("cloudinary_id"),
+  cloudinaryId: text("cloudinary_id").array(),
 
   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { mode: "date" })
